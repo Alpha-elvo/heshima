@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Heshima</title>
+<style>
+:root{--green:#0a5c36;--gold:#c8971f;--dark:#0d1f15;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f1;}
+.topbar{background:var(--dark);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar-logo{color:var(--gold);font-weight:900;font-size:1.3em;letter-spacing:2px;}
+.topbar a{color:#aaa;text-decoration:none;font-size:0.9em;}
+.content{padding:20px;padding-bottom:80px;max-width:600px;margin:0 auto;}
+.profile-hero{background:linear-gradient(135deg,var(--dark),#1a5c36);border-radius:20px;padding:30px;text-align:center;color:white;margin-bottom:20px;}
+.avatar{width:80px;height:80px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:2em;font-weight:900;color:var(--dark);margin:0 auto 15px;}
+.profile-name{font-size:1.5em;font-weight:bold;}
+.profile-business{opacity:0.8;margin-top:5px;}
+.profile-location{opacity:0.6;font-size:0.9em;margin-top:3px;}
+.score-badge{display:inline-block;padding:8px 20px;background:var(--gold);color:var(--dark);border-radius:20px;font-weight:bold;margin-top:15px;}
+.card{background:white;border-radius:15px;padding:25px;margin-bottom:15px;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+h3{color:#333;margin-bottom:15px;}
+.info-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;}
+.info-row:last-child{border-bottom:none;}
+.i-label{color:#888;font-size:0.9em;}
+.i-val{font-weight:600;color:#333;}
+.stars{color:var(--gold);}
+.review-item{padding:12px 0;border-bottom:1px solid #f0f0f0;}
+.review-item:last-child{border-bottom:none;}
+.review-text{color:#555;font-size:0.9em;line-height:1.5;}
+.review-author{color:#aaa;font-size:0.8em;margin-top:5px;}
+.logout-btn{display:block;text-align:center;padding:15px;background:#f0f0f0;color:#333;text-decoration:none;border-radius:12px;font-weight:bold;margin-top:10px;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark);display:flex;z-index:100;}
+.nav-item{flex:1;padding:12px 5px;text-align:center;text-decoration:none;color:#888;font-size:0.75em;}
+.nav-item.active,.nav-item:hover{color:var(--gold);}
+.nav-item span{display:block;font-size:1.4em;margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">HESHIMA</div>
+  <a href="/home">← Dashboard</a>
+</div>
+<div class="content">
+  <div class="profile-hero">
+    <div class="avatar">{{ user.full_name[0].upper() }}</div>
+    <div class="profile-name">{{ user.full_name }}</div>
+    <div class="profile-business">{{ user.business_name }}</div>
+    <div class="profile-location">📍 {{ user.location }}, {{ user.country }}</div>
+    <div class="score-badge">{{ tier.emoji }} {{ tier.tier }} — Score: {{ score|int }}</div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Business Profile</h3>
+    <div class="info-row"><span class="i-label">Business Type</span><span class="i-val">{{ user.business_type }}</span></div>
+    <div class="info-row"><span class="i-label">Daily Income</span><span class="i-val">KES {{ "{:,.0f}".format(user.daily_income) }}</span></div>
+    <div class="info-row"><span class="i-label">Total Sales Recorded</span><span class="i-val">{{ total_sales }}</span></div>
+    <div class="info-row"><span class="i-label">Total Saved</span><span class="i-val">KES {{ "{:,.0f}".format(total_savings) }}</span></div>
+    <div class="info-row"><span class="i-label">Community Reviews</span><span class="i-val">{{ reviews|length }}</span></div>
+    <div class="info-row"><span class="i-label">Avg Rating</span><span class="i-val"><span class="stars">★</span> {{ "%.1f"|format(avg_rating) }}/5.0</span></div>
+    <div class="info-row"><span class="i-label">Member Since</span><span class="i-val">{{ user.created_at.strftime('%B %Y') }}</span></div>
+    <div class="info-row"><span class="i-label">Phone</span><span class="i-val">{{ user.phone }}</span></div>
+  </div>
+
+  {% if reviews %}
+  <div class="card">
+    <h3>⭐ Community Reviews</h3>
+    {% for review in reviews[:5] %}
+    <div class="review-item">
+      <div class="stars">{{ '★' * review.rating }}{{ '☆' * (5 - review.rating) }}</div>
+      <div class="review-text">{{ review.comment or 'Great vendor!' }}</div>
+      <div class="review-author">{{ review.created_at.strftime('%d %b %Y') }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <a href="/logout" class="logout-btn">🚪 Logout</a>
+</div>
+<div class="bottom-nav">
+  <a href="/home" class="nav-item"><span>🏠</span>Home</a>
+  <a href="/sales" class="nav-item"><span>📊</span>Sales</a>
+  <a href="/score" class="nav-item"><span>🏆</span>Score</a>
+  <a href="/savings" class="nav-item"><span>💰</span>Savings</a>
+  <a href="/profile" class="nav-item active"><span>👤</span>Profile</a>
+</div>
+</body>
+</html>

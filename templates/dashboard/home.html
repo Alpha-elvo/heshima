@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Heshima</title>
+<style>
+:root { --green:#0a5c36; --gold:#c8971f; --dark:#0d1f15; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:#f0f4f1; }
+
+.topbar {
+  background:var(--dark); padding:0 20px; height:60px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:100;
+}
+.topbar-logo { color:var(--gold); font-weight:900; font-size:1.3em; letter-spacing:2px; }
+.topbar-user { color:#ccc; font-size:0.9em; }
+.topbar-user a { color:var(--gold); text-decoration:none; margin-left:15px; font-size:0.85em; }
+
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0;
+  background:var(--dark); display:flex; z-index:100;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+.nav-item {
+  flex:1; padding:12px 5px; text-align:center;
+  text-decoration:none; color:#888; font-size:0.75em;
+  transition:color 0.2s;
+}
+.nav-item.active, .nav-item:hover { color:var(--gold); }
+.nav-item span { display:block; font-size:1.4em; margin-bottom:3px; }
+
+.content { padding:20px; padding-bottom:80px; max-width:800px; margin:0 auto; }
+
+.score-card {
+  background:linear-gradient(135deg,var(--dark),#1a5c36);
+  border-radius:20px; padding:30px; margin-bottom:20px;
+  color:white; text-align:center; position:relative; overflow:hidden;
+}
+.score-card::before {
+  content:''; position:absolute; top:-50%; right:-20%;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(200,151,31,0.1);
+}
+.score-label { font-size:0.9em; opacity:0.7; text-transform:uppercase; letter-spacing:1px; }
+.score-number { font-size:4em; font-weight:900; color:var(--gold); line-height:1; margin:10px 0; }
+.score-tier { font-size:1.2em; font-weight:bold; }
+.score-desc { opacity:0.8; font-size:0.9em; margin-top:5px; }
+.score-progress { margin-top:15px; }
+.progress-bar { background:rgba(255,255,255,0.2); border-radius:50px; height:8px; overflow:hidden; }
+.progress-fill { height:100%; background:var(--gold); border-radius:50px; transition:width 1s; }
+.progress-labels { display:flex; justify-content:space-between; font-size:0.75em; opacity:0.6; margin-top:5px; }
+
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+.mini-stat { background:white; border-radius:15px; padding:18px 12px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,0.06); }
+.mini-val { font-size:1.5em; font-weight:900; color:var(--green); }
+.mini-lbl { font-size:0.75em; color:#888; margin-top:4px; }
+
+.section-title { font-size:1.1em; font-weight:bold; color:#333; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+
+.advice-card { background:white; border-radius:15px; padding:20px; margin-bottom:12px; box-shadow:0 3px 10px rgba(0,0,0,0.06); display:flex; gap:15px; align-items:flex-start; }
+.advice-icon { font-size:1.8em; }
+.advice-title { font-weight:bold; color:#333; font-size:0.95em; margin-bottom:4px; }
+.advice-text { color:#666; font-size:0.85em; line-height:1.5; }
+.advice-opportunity { border-left:4px solid var(--gold); }
+.advice-high { border-left:4px solid #ef4444; }
+.advice-medium { border-left:4px solid var(--green); }
+.advice-low { border-left:4px solid #94a3b8; }
+
+.sale-item { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #f0f0f0; align-items:center; }
+.sale-item:last-child { border-bottom:none; }
+.sale-amount { font-weight:bold; color:var(--green); }
+.sale-desc { font-size:0.85em; color:#666; }
+.sale-date { font-size:0.8em; color:#aaa; }
+
+.quick-actions { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:20px; }
+.action-btn { background:white; border-radius:15px; padding:20px; text-align:center; text-decoration:none; color:#333; box-shadow:0 3px 10px rgba(0,0,0,0.06); transition:transform 0.2s; }
+.action-btn:hover { transform:translateY(-3px); }
+.action-btn span { display:block; font-size:2em; margin-bottom:8px; }
+.action-btn strong { display:block; font-size:0.95em; color:var(--dark); }
+.action-btn small { color:#888; font-size:0.8em; }
+
+.card { background:white; border-radius:15px; padding:20px; margin-bottom:15px; box-shadow:0 3px 10px rgba(0,0,0,0.06); }
+
+.chat-box { background:var(--dark); border-radius:15px; overflow:hidden; margin-bottom:15px; }
+.chat-header { padding:15px 20px; background:rgba(255,255,255,0.05); color:var(--gold); font-weight:bold; display:flex; align-items:center; gap:10px; }
+.chat-msgs { height:200px; overflow-y:auto; padding:15px; }
+.msg { margin-bottom:10px; }
+.msg-bot .bubble { background:rgba(255,255,255,0.1); color:#ddd; padding:10px 15px; border-radius:12px; display:inline-block; font-size:0.9em; max-width:85%; line-height:1.5; }
+.msg-user { text-align:right; }
+.msg-user .bubble { background:var(--gold); color:var(--dark); padding:10px 15px; border-radius:12px; display:inline-block; font-size:0.9em; max-width:85%; }
+.chat-input { display:flex; border-top:1px solid rgba(255,255,255,0.1); }
+.chat-input input { flex:1; background:transparent; border:none; padding:12px 15px; color:white; font-size:0.95em; }
+.chat-input input::placeholder { color:#666; }
+.chat-input input:focus { outline:none; }
+.chat-input button { padding:12px 20px; background:var(--gold); color:var(--dark); border:none; font-weight:bold; cursor:pointer; }
+
+.flash { padding:12px 15px; border-radius:10px; margin-bottom:15px; font-size:0.9em; }
+.flash-success { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+.flash-error { background:#fef2f2; color:#cc0000; border:1px solid #fecaca; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">HESHIMA</div>
+  <div class="topbar-user">
+    {{ user.full_name }}
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="content">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="score-card">
+    <div class="score-label">Your Heshima Score</div>
+    <div class="score-number">{{ score|int }}</div>
+    <div class="score-tier">{{ tier.emoji }} {{ tier.tier }}</div>
+    <div class="score-desc">{{ tier.description }}</div>
+    <div class="score-progress">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:{{ ((score-300)/600*100)|int }}%"></div>
+      </div>
+      <div class="progress-labels"><span>300</span><span>900</span></div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="mini-stat">
+      <div class="mini-val">KES {{ "{:,.0f}".format(today_sales) }}</div>
+      <div class="mini-lbl">Today</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-val">KES {{ "{:,.0f}".format(week_sales) }}</div>
+      <div class="mini-lbl">This Week</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-val">KES {{ "{:,.0f}".format(total_savings) }}</div>
+      <div class="mini-lbl">Saved</div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a href="/sales" class="action-btn">
+      <span>📊</span>
+      <strong>Record Sale</strong>
+      <small>Build your score</small>
+    </a>
+    <a href="/loans" class="action-btn">
+      <span>💰</span>
+      <strong>Apply for Loan</strong>
+      <small>Up to KES {{ "{:,.0f}".format(score * 100) }}</small>
+    </a>
+    <a href="/savings" class="action-btn">
+      <span>🏦</span>
+      <strong>Save Money</strong>
+      <small>Grow your score</small>
+    </a>
+    <a href="/community" class="action-btn">
+      <span>🤝</span>
+      <strong>Community</strong>
+      <small>Build reputation</small>
+    </a>
+  </div>
+
+  <div class="section-title">💡 AI Advice for You</div>
+  {% for item in advice %}
+  <div class="advice-card advice-{{ item.priority }}">
+    <div class="advice-icon">{{ item.icon }}</div>
+    <div>
+      <div class="advice-title">{{ item.title }}</div>
+      <div class="advice-text">{{ item.text }}</div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="section-title">📋 Recent Sales</div>
+  <div class="card">
+    {% if recent_sales %}
+      {% for sale in recent_sales %}
+      <div class="sale-item">
+        <div>
+          <div class="sale-amount">KES {{ "{:,.0f}".format(sale.amount) }}</div>
+          <div class="sale-desc">{{ sale.description or 'Sale recorded' }}</div>
+        </div>
+        <div class="sale-date">{{ sale.sale_date }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:#aaa;text-align:center;padding:20px;">No sales yet. Record your first sale to start building your score!</p>
+    {% endif %}
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">🤖 Heshima AI Coach</div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg msg-bot"><div class="bubble">Habari {{ user.full_name.split()[0] }}! Your score is {{ score|int }}. Ask me anything about loans, savings, or how to grow your business. 💪</div></div>
+    </div>
+    <div class="chat-input">
+      <input id="chatIn" placeholder="Ask about loans, savings, score..." onkeypress="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()">→</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-nav">
+  <a href="/home" class="nav-item active"><span>🏠</span>Home</a>
+  <a href="/sales" class="nav-item"><span>📊</span>Sales</a>
+  <a href="/score" class="nav-item"><span>🏆</span>Score</a>
+  <a href="/savings" class="nav-item"><span>💰</span>Savings</a>
+  <a href="/profile" class="nav-item"><span>👤</span>Profile</a>
+</div>
+
+<script>
+async function sendMsg() {
+  const input = document.getElementById('chatIn');
+  const msgs = document.getElementById('chatMsgs');
+  const text = input.value.trim();
+  if (!text) return;
+  msgs.innerHTML += `<div class="msg msg-user"><div class="bubble">${text}</div></div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  const r = await fetch('/api/chat', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({message: text})
+  });
+  const d = await r.json();
+  msgs.innerHTML += `<div class="msg msg-bot"><div class="bubble">${d.response}</div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+</script>
+
+</body>
+</html>

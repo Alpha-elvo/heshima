@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings — Heshima</title>
+<style>
+:root{--green:#0a5c36;--gold:#c8971f;--dark:#0d1f15;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f1;}
+.topbar{background:var(--dark);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar-logo{color:var(--gold);font-weight:900;font-size:1.3em;letter-spacing:2px;}
+.topbar a{color:#aaa;text-decoration:none;font-size:0.9em;}
+.content{padding:20px;padding-bottom:80px;max-width:600px;margin:0 auto;}
+.hero-card{background:linear-gradient(135deg,var(--dark),#1a5c36);border-radius:20px;padding:30px;text-align:center;color:white;margin-bottom:20px;}
+.hero-amount{font-size:3em;font-weight:900;color:var(--gold);}
+.hero-label{opacity:0.7;margin-top:5px;}
+.card{background:white;border-radius:15px;padding:25px;margin-bottom:15px;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+h2{color:#333;margin-bottom:20px;}
+.form-group{margin-bottom:15px;}
+label{display:block;font-weight:700;color:#333;margin-bottom:8px;font-size:0.9em;}
+input{width:100%;padding:12px;border:2px solid #e8e8e8;border-radius:10px;font-size:1em;}
+input:focus{outline:none;border-color:var(--green);}
+.btn{width:100%;padding:14px;background:var(--green);color:white;border:none;border-radius:10px;font-size:1em;font-weight:bold;cursor:pointer;}
+.saving-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #f0f0f0;}
+.saving-row:last-child{border-bottom:none;}
+.s-amt{font-weight:bold;color:var(--green);}
+.s-goal{font-size:0.85em;color:#666;}
+.s-date{font-size:0.8em;color:#aaa;}
+.tip-box{background:#fffbf0;border:1px solid var(--gold);border-radius:12px;padding:15px;margin-bottom:15px;}
+.tip-box h4{color:var(--gold);margin-bottom:8px;}
+.tip-box p{color:#555;font-size:0.9em;line-height:1.5;}
+.flash{padding:12px;border-radius:10px;margin-bottom:15px;font-size:0.9em;}
+.flash-success{background:#f0fdf4;color:#166534;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark);display:flex;z-index:100;}
+.nav-item{flex:1;padding:12px 5px;text-align:center;text-decoration:none;color:#888;font-size:0.75em;}
+.nav-item.active,.nav-item:hover{color:var(--gold);}
+.nav-item span{display:block;font-size:1.4em;margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">HESHIMA</div>
+  <a href="/home">← Dashboard</a>
+</div>
+<div class="content">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="hero-card">
+    <div class="hero-amount">KES {{ "{:,.0f}".format(total) }}</div>
+    <div class="hero-label">Total Savings Recorded</div>
+  </div>
+
+  <div class="tip-box">
+    <h4>💡 Savings builds your score fast!</h4>
+    <p>Every saving entry adds points to your Heshima Score. Save KES 50-200 daily to reach Silver tier in 30 days.</p>
+  </div>
+
+  <div class="card">
+    <h2>🏦 Record Savings</h2>
+    <form method="POST">
+      <div class="form-group">
+        <label>Amount Saved (KES)</label>
+        <input type="number" name="amount" placeholder="e.g. 100" min="1" required>
+      </div>
+      <div class="form-group">
+        <label>Savings Goal</label>
+        <input type="text" name="goal" placeholder="e.g. New stock for harvest season">
+      </div>
+      <button type="submit" class="btn">Save & Build My Score →</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>📜 Savings History ({{ savings|length }})</h2>
+    {% if savings %}
+      {% for s in savings %}
+      <div class="saving-row">
+        <div>
+          <div class="s-amt">KES {{ "{:,.0f}".format(s.amount) }}</div>
+          <div class="s-goal">{{ s.goal or 'General savings' }}</div>
+        </div>
+        <div class="s-date">{{ s.saving_date }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:#aaa;text-align:center;padding:20px;">No savings yet. Start with any amount!</p>
+    {% endif %}
+  </div>
+</div>
+<div class="bottom-nav">
+  <a href="/home" class="nav-item"><span>🏠</span>Home</a>
+  <a href="/sales" class="nav-item"><span>📊</span>Sales</a>
+  <a href="/score" class="nav-item"><span>🏆</span>Score</a>
+  <a href="/savings" class="nav-item active"><span>💰</span>Savings</a>
+  <a href="/profile" class="nav-item"><span>👤</span>Profile</a>
+</div>
+</body>
+</html>

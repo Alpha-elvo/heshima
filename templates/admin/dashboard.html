@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Heshima</title>
+<style>
+:root{--green:#0a5c36;--gold:#c8971f;--dark:#0d1f15;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f1;}
+.topbar{background:var(--dark);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.topbar-logo{color:var(--gold);font-weight:900;font-size:1.3em;letter-spacing:2px;}
+.topbar a{color:#aaa;text-decoration:none;font-size:0.9em;}
+.content{padding:20px;max-width:900px;margin:0 auto;}
+h1{color:#333;margin-bottom:20px;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:25px;}
+.stat{background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+.s-val{font-size:2em;font-weight:900;color:var(--green);}
+.s-lbl{color:#888;font-size:0.85em;margin-top:5px;}
+.card{background:white;border-radius:15px;padding:25px;margin-bottom:15px;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+h2{color:#333;margin-bottom:15px;}
+table{width:100%;border-collapse:collapse;}
+th{background:#f8f9fa;padding:12px;text-align:left;font-size:0.85em;color:#555;border-bottom:2px solid #e0e0e0;}
+td{padding:12px;border-bottom:1px solid #f0f0f0;font-size:0.9em;}
+.badge{padding:4px 10px;border-radius:20px;font-size:0.8em;font-weight:bold;}
+.pending{background:#fff3e0;color:#e65100;}
+.approved{background:#e8f5e9;color:#1b5e20;}
+.rejected{background:#fef2f2;color:#cc0000;}
+.action-btn{padding:6px 14px;border-radius:8px;text-decoration:none;font-size:0.85em;font-weight:bold;margin-right:5px;}
+.approve-btn{background:var(--green);color:white;}
+.reject-btn{background:#cc0000;color:white;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">HESHIMA ADMIN</div>
+  <a href="/logout">Logout</a>
+</div>
+<div class="content">
+  <h1>Admin Dashboard</h1>
+
+  <div class="stats">
+    <div class="stat"><div class="s-val">{{ total_users }}</div><div class="s-lbl">Total Vendors</div></div>
+    <div class="stat"><div class="s-val">KES {{ "{:,.0f}".format(total_sales) }}</div><div class="s-lbl">Total Sales</div></div>
+    <div class="stat"><div class="s-val">KES {{ "{:,.0f}".format(total_savings) }}</div><div class="s-lbl">Total Savings</div></div>
+    <div class="stat"><div class="s-val">{{ pending_loans }}</div><div class="s-lbl">Pending Loans</div></div>
+  </div>
+
+  <div class="card">
+    <h2>⏳ Pending Loan Applications</h2>
+    {% if pending_loan_list %}
+    <table>
+      <tr><th>Vendor</th><th>Amount</th><th>Purpose</th><th>Score</th><th>Date</th><th>Action</th></tr>
+      {% for loan in pending_loan_list %}
+      <tr>
+        <td>{{ loan.user.full_name }}</td>
+        <td>KES {{ "{:,.0f}".format(loan.amount) }}</td>
+        <td>{{ loan.purpose[:40] }}...</td>
+        <td><span class="badge approved">{{ loan.heshima_score_at_time|int }}</span></td>
+        <td>{{ loan.created_at.strftime('%d %b') }}</td>
+        <td>
+          <a href="/admin/loan/{{ loan.id }}/approve" class="action-btn approve-btn">Approve</a>
+          <a href="/admin/loan/{{ loan.id }}/reject" class="action-btn reject-btn">Reject</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p style="color:#aaa;text-align:center;padding:20px;">No pending loans.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>👥 Recent Users</h2>
+    <table>
+      <tr><th>Name</th><th>Business</th><th>Location</th><th>Score</th><th>Joined</th></tr>
+      {% for user in recent_users %}
+      <tr>
+        <td>{{ user.full_name }}</td>
+        <td>{{ user.business_type }}</td>
+        <td>{{ user.location }}</td>
+        <td><span class="badge approved">{{ user.heshima_score|int }}</span></td>
+        <td>{{ user.created_at.strftime('%d %b %Y') }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+</body>
+</html>

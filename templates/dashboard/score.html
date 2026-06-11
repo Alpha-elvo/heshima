@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Score — Heshima</title>
+<style>
+:root{--green:#0a5c36;--gold:#c8971f;--dark:#0d1f15;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f1;}
+.topbar{background:var(--dark);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar-logo{color:var(--gold);font-weight:900;font-size:1.3em;letter-spacing:2px;}
+.topbar a{color:#aaa;text-decoration:none;font-size:0.9em;}
+.content{padding:20px;padding-bottom:80px;max-width:600px;margin:0 auto;}
+.score-hero{background:linear-gradient(135deg,var(--dark),#1a5c36);border-radius:24px;padding:40px;text-align:center;color:white;margin-bottom:20px;}
+.big-score{font-size:5em;font-weight:900;color:var(--gold);line-height:1;}
+.tier-badge{display:inline-block;padding:8px 25px;background:var(--gold);color:var(--dark);border-radius:25px;font-weight:900;font-size:1.1em;margin:15px 0;}
+.tier-desc{opacity:0.8;font-size:0.95em;}
+.max-loan{margin-top:20px;font-size:1.3em;font-weight:bold;}
+.max-loan span{color:var(--gold);}
+.card{background:white;border-radius:15px;padding:25px;margin-bottom:15px;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+h3{color:#333;margin-bottom:15px;}
+.breakdown-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;align-items:center;}
+.breakdown-item:last-child{border-bottom:none;}
+.b-label{color:#555;font-size:0.9em;}
+.b-val{font-weight:bold;color:var(--green);}
+.advice-item{padding:15px;background:#f8fdf9;border-radius:12px;margin-bottom:10px;border-left:4px solid var(--green);}
+.advice-title{font-weight:bold;color:#333;font-size:0.95em;margin-bottom:4px;}
+.advice-text{color:#666;font-size:0.85em;line-height:1.5;}
+.advice-opportunity{border-left-color:var(--gold);background:#fffbf0;}
+.advice-high{border-left-color:#ef4444;background:#fef2f2;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark);display:flex;z-index:100;}
+.nav-item{flex:1;padding:12px 5px;text-align:center;text-decoration:none;color:#888;font-size:0.75em;}
+.nav-item.active,.nav-item:hover{color:var(--gold);}
+.nav-item span{display:block;font-size:1.4em;margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">HESHIMA</div>
+  <a href="/home">← Dashboard</a>
+</div>
+<div class="content">
+  <div class="score-hero">
+    <div class="big-score">{{ score|int }}</div>
+    <div class="tier-badge">{{ tier.emoji }} {{ tier.tier }} TIER</div>
+    <div class="tier-desc">{{ tier.description }}</div>
+    <div class="max-loan">Max Loan: <span>KES {{ "{:,.0f}".format(max_loan) }}</span></div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Score Breakdown</h3>
+    <div class="breakdown-item">
+      <div class="b-label">📈 Sales Activity ({{ total_sales }} sales recorded)</div>
+      <div class="b-val">+{{ [total_sales * 5, 150]|min }}pts</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="b-label">💰 Income Level</div>
+      <div class="b-val">+{{ [user.daily_income / 20, 100]|min|int }}pts</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="b-label">🏦 Savings Discipline ({{ total_savings }} entries)</div>
+      <div class="b-val">+{{ [total_savings * 10, 100]|min }}pts</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="b-label">⭐ Community Reviews ({{ reviews }} reviews)</div>
+      <div class="b-val">+{{ [reviews * 20, 100]|min }}pts</div>
+    </div>
+    <div class="breakdown-item" style="background:#f8f9fa;margin:0 -5px;padding:12px 5px;border-radius:8px;">
+      <div class="b-label" style="font-weight:bold;">🏆 Total Heshima Score</div>
+      <div class="b-val" style="font-size:1.2em;">{{ score|int }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 How to Improve Your Score</h3>
+    {% for item in advice %}
+    <div class="advice-item advice-{{ item.priority }}">
+      <div class="advice-title">{{ item.icon }} {{ item.title }}</div>
+      <div class="advice-text">{{ item.text }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="bottom-nav">
+  <a href="/home" class="nav-item"><span>🏠</span>Home</a>
+  <a href="/sales" class="nav-item"><span>📊</span>Sales</a>
+  <a href="/score" class="nav-item active"><span>🏆</span>Score</a>
+  <a href="/savings" class="nav-item"><span>💰</span>Savings</a>
+  <a href="/profile" class="nav-item"><span>👤</span>Profile</a>
+</div>
+</body>
+</html>

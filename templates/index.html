@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heshima — Financial Dignity for Africa</title>
+<style>
+:root {
+  --green: #0a5c36;
+  --gold: #c8971f;
+  --light: #f5f9f6;
+  --dark: #0d1f15;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--light); }
+
+nav {
+  background: var(--dark); padding: 15px 30px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-logo { color: var(--gold); font-size: 1.8em; font-weight: 900; letter-spacing: 2px; }
+.nav-links a {
+  color: #ccc; text-decoration: none; margin-left: 20px;
+  font-size: 0.95em; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.btn-nav {
+  background: var(--gold); color: var(--dark) !important;
+  padding: 8px 20px; border-radius: 25px; font-weight: bold;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, #1a5c36 60%, #0a8c4e 100%);
+  min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; text-align: center; padding: 60px 20px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-badge {
+  display: inline-block; background: var(--gold); color: var(--dark);
+  padding: 5px 20px; border-radius: 25px; font-size: 0.85em;
+  font-weight: bold; margin-bottom: 25px; letter-spacing: 1px;
+}
+.hero h1 {
+  font-size: 4em; font-weight: 900; color: white;
+  line-height: 1.1; margin-bottom: 15px;
+}
+.hero h1 span { color: var(--gold); }
+.hero p {
+  font-size: 1.3em; color: rgba(255,255,255,0.85);
+  max-width: 600px; margin: 0 auto 40px; line-height: 1.7;
+}
+.hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold); color: var(--dark);
+  padding: 18px 40px; border-radius: 50px;
+  text-decoration: none; font-weight: 900; font-size: 1.1em;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 5px 20px rgba(200,151,31,0.4);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,151,31,0.5); }
+.btn-secondary {
+  background: transparent; color: white;
+  padding: 18px 40px; border-radius: 50px;
+  text-decoration: none; font-weight: 700; font-size: 1.1em;
+  border: 2px solid rgba(255,255,255,0.5);
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+.stats-bar {
+  background: white; padding: 30px 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.stats-grid {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.stat-item { text-align: center; padding: 15px; }
+.stat-num { font-size: 2.5em; font-weight: 900; color: var(--green); }
+.stat-lbl { color: #666; font-size: 0.9em; margin-top: 5px; }
+
+.problem-section {
+  background: #fff9ed; padding: 80px 20px;
+  text-align: center;
+}
+.section-label {
+  color: var(--gold); font-weight: bold; font-size: 0.9em;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px;
+}
+.section-title { font-size: 2.5em; color: var(--dark); margin-bottom: 20px; max-width: 700px; margin: 0 auto 20px; }
+.section-subtitle { color: #666; font-size: 1.1em; max-width: 600px; margin: 0 auto 50px; line-height: 1.7; }
+.problem-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px; max-width: 1000px; margin: 0 auto;
+}
+.problem-card {
+  background: white; border-radius: 20px; padding: 35px 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  border-bottom: 4px solid var(--green);
+}
+.problem-icon { font-size: 3em; margin-bottom: 15px; }
+.problem-card h3 { color: var(--dark); font-size: 1.3em; margin-bottom: 10px; }
+.problem-card p { color: #666; line-height: 1.7; font-size: 0.95em; }
+
+.solution-section { padding: 80px 20px; background: white; }
+.solution-inner { max-width: 1100px; margin: 0 auto; }
+.feature-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px; margin-top: 50px;
+}
+.feature-card {
+  background: var(--light); border-radius: 20px; padding: 30px;
+  transition: transform 0.2s;
+}
+.feature-card:hover { transform: translateY(-5px); }
+.feature-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+.feature-icon-box {
+  width: 55px; height: 55px; border-radius: 15px;
+  background: var(--green); display: flex; align-items: center;
+  justify-content: center; font-size: 1.5em;
+}
+.feature-card h3 { color: var(--dark); font-size: 1.2em; }
+.feature-card p { color: #555; line-height: 1.7; }
+
+.score-section {
+  background: linear-gradient(135deg, var(--dark), #1a4c2c);
+  padding: 80px 20px; text-align: center;
+}
+.score-section h2 { color: white; font-size: 2.5em; margin-bottom: 15px; }
+.score-section p { color: rgba(255,255,255,0.8); font-size: 1.1em; margin-bottom: 50px; }
+.tiers {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 20px; max-width: 900px; margin: 0 auto;
+}
+.tier-card {
+  background: rgba(255,255,255,0.08); border-radius: 20px;
+  padding: 30px 25px; min-width: 180px; text-align: center;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: transform 0.2s;
+}
+.tier-card:hover { transform: translateY(-5px); }
+.tier-emoji { font-size: 2.5em; margin-bottom: 10px; }
+.tier-name { color: var(--gold); font-weight: 900; font-size: 1.3em; }
+.tier-range { color: #aaa; font-size: 0.85em; margin: 8px 0; }
+.tier-benefit { color: white; font-size: 0.9em; }
+
+.testimonial-section { padding: 80px 20px; background: var(--light); }
+.testimonial-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px; max-width: 1000px; margin: 50px auto 0;
+}
+.testimonial-card {
+  background: white; border-radius: 20px; padding: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+.stars { color: var(--gold); font-size: 1.3em; margin-bottom: 15px; }
+.testimonial-text { color: #444; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 45px; height: 45px; border-radius: 50%;
+  background: var(--green); display: flex; align-items: center;
+  justify-content: center; color: white; font-weight: bold; font-size: 1.1em;
+}
+.author-name { font-weight: bold; color: var(--dark); }
+.author-location { color: #888; font-size: 0.85em; }
+
+.cta-section {
+  background: var(--gold); padding: 80px 20px; text-align: center;
+}
+.cta-section h2 { font-size: 2.8em; color: var(--dark); margin-bottom: 15px; }
+.cta-section p { color: rgba(0,0,0,0.7); font-size: 1.1em; margin-bottom: 40px; }
+.btn-dark {
+  background: var(--dark); color: white;
+  padding: 18px 50px; border-radius: 50px;
+  text-decoration: none; font-weight: 900; font-size: 1.2em;
+  display: inline-block; transition: transform 0.2s;
+}
+.btn-dark:hover { transform: translateY(-3px); }
+
+footer {
+  background: var(--dark); color: #888;
+  padding: 40px 20px; text-align: center;
+}
+footer .footer-links { margin-bottom: 15px; }
+footer .footer-links a { color: #aaa; text-decoration: none; margin: 0 15px; font-size: 0.9em; }
+footer .logo { color: var(--gold); font-size: 1.5em; font-weight: 900; margin-bottom: 15px; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.5em; }
+  nav { padding: 12px 15px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">HESHIMA</div>
+  <div class="nav-links">
+    <a href="#problem">The Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#score">Heshima Score</a>
+    <a href="/login">Login</a>
+    <a href="/register" class="btn-nav">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌍 BUILT IN NAIROBI FOR THE WORLD</div>
+    <h1>Financial <span>Dignity</span><br>For the Invisible Economy</h1>
+    <p>600 million Africans have no credit score. No financial identity. No access to loans. Heshima changes that — one sale at a time.</p>
+    <div class="hero-buttons">
+      <a href="/register" class="btn-primary">Build Your Score Free →</a>
+      <a href="#solution" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">{{ total_users }}+</div>
+      <div class="stat-lbl">Vendors Building Scores</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">KES {{ "{:,.0f}".format(total_sales) }}</div>
+      <div class="stat-lbl">Sales Tracked</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">KES {{ "{:,.0f}".format(total_savings) }}</div>
+      <div class="stat-lbl">Savings Protected</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Data Stays in Africa</div>
+    </div>
+  </div>
+</div>
+
+<div class="problem-section" id="problem">
+  <p class="section-label">The Real Problem</p>
+  <h2 class="section-title">Banks Say You Don't Exist.<br>We Know You Do.</h2>
+  <p class="section-subtitle">600 million Africans work hard every day but have no financial identity that formal systems recognize.</p>
+  <div class="problem-cards">
+    <div class="problem-card">
+      <div class="problem-icon">🚫</div>
+      <h3>No Credit Score</h3>
+      <p>Banks require credit history to give credit — a cruel circle that keeps informal workers permanently excluded from formal finance.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">💸</div>
+      <h3>Loan Sharks Win</h3>
+      <p>Without formal options, market vendors borrow from informal lenders at 30% monthly interest — destroying wealth before it can grow.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">⏰</div>
+      <h3>Time = Poverty</h3>
+      <p>No financial records means proving income takes weeks. Business opportunities disappear while vendors try to convince banks they are real.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🌍</div>
+      <h3>Generational Trap</h3>
+      <p>Without financial identity, children inherit exclusion. The poverty cycle continues not from lack of work — but lack of recognition.</p>
+    </div>
+  </div>
+</div>
+
+<div class="solution-section" id="solution">
+  <div class="solution-inner">
+    <div style="text-align:center;">
+      <p class="section-label">Our Solution</p>
+      <h2 class="section-title">Your Work Is Your Credit Score</h2>
+      <p class="section-subtitle">Heshima creates your financial identity from what you already do — sell, save, and serve your community.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-box">📊</div>
+          <h3>Sales Intelligence</h3>
+        </div>
+        <p>Record daily sales in 10 seconds. Our AI analyzes your patterns, identifies your peak seasons, and builds your income profile automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-box">🏆</div>
+          <h3>Heshima Score</h3>
+        </div>
+        <p>A dynamic credit score built from your actual business behavior — not just bank records. Ranges from 300 to 900. Unlocks real loan access.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-box">💰</div>
+          <h3>Loan Access</h3>
+        </div>
+        <p>Partner microfinance institutions review applications in 24 hours. Loan amounts scale with your score. No collateral for scores above 600.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-box">🤝</div>
+          <h3>Community Trust</h3>
+        </div>
+        <p>Fellow vendors and customers review your business. Community reputation contributes 100 points to your score — African Ubuntu encoded in fintech.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-box">🤖</div>
+          <h3>AI Financial Coach</h3>
+        </div>
+        <p>24/7 guidance on savings, pricing, and business growth. Answers in Swahili and English. Works on any phone including basic feature phones.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-box">🔒</div>
+          <h3>African Data Sovereignty</h3>
+        </div>
+        <p>All data stored on African servers under Kenya DPA 2022. Your information never leaves continental governance. Your data belongs to you.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="score-section" id="score">
+  <h2>The Heshima Score System</h2>
+  <p>A 300-900 score that grows with every sale, every saving, every community review.</p>
+  <div class="tiers">
+    <div class="tier-card">
+      <div class="tier-emoji">🌱</div>
+      <div class="tier-name">BUILDING</div>
+      <div class="tier-range">300 – 449</div>
+      <div class="tier-benefit">Start your journey</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-emoji">🥉</div>
+      <div class="tier-name">BRONZE</div>
+      <div class="tier-range">450 – 599</div>
+      <div class="tier-benefit">Access small loans</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-emoji">🥈</div>
+      <div class="tier-name">SILVER</div>
+      <div class="tier-range">600 – 749</div>
+      <div class="tier-benefit">Standard loan access</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-emoji">🥇</div>
+      <div class="tier-name">GOLD</div>
+      <div class="tier-range">750 – 900</div>
+      <div class="tier-benefit">Premium — no collateral</div>
+    </div>
+  </div>
+</div>
+
+<div class="testimonial-section">
+  <div style="text-align:center;">
+    <p class="section-label">Real Stories</p>
+    <h2 class="section-title">Dignity Is Not a Feature.<br>It Is the Foundation.</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I have been selling vegetables at Gikomba for 8 years. Banks always said I had no history. Heshima looked at my actual work and gave me a score. I got my first business loan in 3 weeks."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">G</div>
+        <div>
+          <div class="author-name">Grace Wanjiku</div>
+          <div class="author-location">Vegetable Vendor, Gikomba Market, Nairobi</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"My boda boda income is seasonal. Every bank rejected me. Heshima understood that my income spikes in December and March. They matched me to a loan with flexible repayment. Game changer."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">J</div>
+        <div>
+          <div class="author-name">James Odhiambo</div>
+          <div class="author-location">Boda Boda Operator, Kisumu</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I am a shea butter trader. The word 'vendor' did not even exist in bank systems. Heshima created a category for me. My score is 720 now. I am Silver tier. I matter in this economy."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Amina Ibrahim</div>
+          <div class="author-location">Shea Butter Trader, Mombasa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>Your Work Deserves Recognition.</h2>
+  <p>Join thousands of vendors building financial identities that banks cannot ignore.</p>
+  <a href="/register" class="btn-dark">Start Building Your Score — Free →</a>
+</div>
+
+<footer>
+  <div class="logo">HESHIMA</div>
+  <div class="footer-links">
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="#problem">About</a>
+    <a href="#solution">Features</a>
+  </div>
+  <p>© 2026 Heshima Financial Intelligence | Built in Nairobi, Kenya 🇰🇪</p>
+  <p style="margin-top:8px; font-size:0.85em;">All data governed under Kenya Data Protection Act 2022 | Stored on African servers only</p>
+  <p style="margin-top:8px; font-size:0.85em;">Emergency: *#700# | Human Support: *#123# | Savings: *#456#</p>
+</footer>
+
+</body>
+</html>

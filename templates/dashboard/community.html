@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community — Heshima</title>
+<style>
+:root{--green:#0a5c36;--gold:#c8971f;--dark:#0d1f15;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f1;}
+.topbar{background:var(--dark);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar-logo{color:var(--gold);font-weight:900;font-size:1.3em;letter-spacing:2px;}
+.topbar a{color:#aaa;text-decoration:none;font-size:0.9em;}
+.content{padding:20px;padding-bottom:80px;max-width:600px;margin:0 auto;}
+.ubuntu-banner{background:linear-gradient(135deg,var(--dark),#1a5c36);border-radius:15px;padding:20px;text-align:center;color:white;margin-bottom:20px;}
+.ubuntu-text{font-size:1.1em;font-style:italic;opacity:0.9;}
+.ubuntu-source{color:var(--gold);font-size:0.85em;margin-top:8px;}
+.vendor-card{background:white;border-radius:15px;padding:20px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+.vendor-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.vendor-name{font-weight:bold;color:#333;}
+.vendor-score{background:var(--green);color:white;padding:4px 12px;border-radius:20px;font-size:0.85em;font-weight:bold;}
+.vendor-info{color:#666;font-size:0.85em;margin-bottom:12px;}
+.review-form{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end;}
+.review-form select,.review-form input{padding:8px 12px;border:2px solid #e8e8e8;border-radius:8px;font-size:0.9em;}
+.review-form select:focus,.review-form input:focus{outline:none;border-color:var(--green);}
+.review-btn{padding:8px 15px;background:var(--green);color:white;border:none;border-radius:8px;cursor:pointer;font-weight:bold;white-space:nowrap;}
+.flash{padding:12px;border-radius:10px;margin-bottom:15px;font-size:0.9em;}
+.flash-success{background:#f0fdf4;color:#166534;}
+.flash-error{background:#fef2f2;color:#cc0000;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark);display:flex;z-index:100;}
+.nav-item{flex:1;padding:12px 5px;text-align:center;text-decoration:none;color:#888;font-size:0.75em;}
+.nav-item:hover{color:var(--gold);}
+.nav-item span{display:block;font-size:1.4em;margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">HESHIMA</div>
+  <a href="/home">← Dashboard</a>
+</div>
+<div class="content">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="ubuntu-banner">
+    <div class="ubuntu-text">"I am because we are."</div>
+    <div class="ubuntu-source">— Ubuntu Philosophy | Review a vendor. Build their score. Lift the community.</div>
+  </div>
+
+  {% if vendors %}
+    {% for vendor in vendors %}
+    <div class="vendor-card">
+      <div class="vendor-header">
+        <div class="vendor-name">{{ vendor.full_name }}</div>
+        <div class="vendor-score">Score: {{ vendor.heshima_score|int }}</div>
+      </div>
+      <div class="vendor-info">{{ vendor.business_name }} | {{ vendor.business_type }} | {{ vendor.location }}</div>
+      <form method="POST">
+        <input type="hidden" name="reviewed_id" value="{{ vendor.id }}">
+        <div class="review-form">
+          <select name="rating" required>
+            <option value="">★</option>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★</option>
+            <option value="3">★★★</option>
+            <option value="2">★★</option>
+            <option value="1">★</option>
+          </select>
+          <input type="text" name="comment" placeholder="Quick review...">
+          <button type="submit" class="review-btn">Review</button>
+        </div>
+      </form>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div style="text-align:center;padding:40px;color:#aaa;">
+      <div style="font-size:3em;margin-bottom:15px;">🤝</div>
+      <p>No other vendors yet. Invite friends to join Heshima!</p>
+    </div>
+  {% endif %}
+</div>
+<div class="bottom-nav">
+  <a href="/home" class="nav-item"><span>🏠</span>Home</a>
+  <a href="/sales" class="nav-item"><span>📊</span>Sales</a>
+  <a href="/score" class="nav-item"><span>🏆</span>Score</a>
+  <a href="/savings" class="nav-item"><span>💰</span>Savings</a>
+  <a href="/profile" class="nav-item"><span>👤</span>Profile</a>
+</div>
+</body>
+</html>
